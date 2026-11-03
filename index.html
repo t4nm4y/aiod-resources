@@ -387,13 +387,14 @@
   endif
 
   comment
-    Optional range price props, pass props eg:
+    Optional range price props must be raw numeric prices in cents, before any
+    money formatting. Pass props eg:
     {% render 'aiod-price-crossout',
       product: card_product,
-      compare_at_price_min: compare_at_price_min,
-      compare_at_price_max: compare_at_price_max,
-      curr_price_min: price_min,
-      curr_price_max: price_max,
+      compare_at_price_min: card_product.compare_at_price_min,
+      compare_at_price_max: card_product.compare_at_price_max,
+      curr_price_min: card_product.price_min,
+      curr_price_max: card_product.price_max,
       is_range_price: true
 
     If is_range_price is not passed, it will be calculated automatically
@@ -430,10 +431,10 @@
       aiod-selected-variant-compare-at-price="{{ selected_variant.compare_at_price | json }}"
     {%- endif %}
     is_range_price="{{ is_range_price }}"
-    {%- if compare_at_price_min != blank %} compare_at_price_min="{{ compare_at_price_min | json }}"{%- endif -%}
-    {%- if compare_at_price_max != blank %} compare_at_price_max="{{ compare_at_price_max | json }}"{%- endif -%}
-    {%- if curr_price_min != blank %} curr_price_min="{{ curr_price_min | json }}"{%- endif -%}
-    {%- if curr_price_max != blank %} curr_price_max="{{ curr_price_max | json }}"{%- endif -%}
+    {% if compare_at_price_min != blank %} compare_at_price_min="{{ compare_at_price_min | json | escape }}"{% endif %}
+    {% if compare_at_price_max != blank %} compare_at_price_max="{{ compare_at_price_max | json | escape }}"{% endif %}
+    {% if curr_price_min != blank %} curr_price_min="{{ curr_price_min | json | escape }}"{% endif %}
+    {% if curr_price_max != blank %} curr_price_max="{{ curr_price_max | json | escape }}"{% endif %}
     class="aiod-card-price-container {% unless available %}not-available{% endunless %}"
   >
     <span class="price-item price-item-regular aiod-original-price">
@@ -463,6 +464,7 @@
   <script>
     function hideOriginalProductPrice{{ product.id }}() {
       const aiodPriceContainer = document.querySelector(".aiod-card-price-container[product-id='{{ product.id }}']");
+      if (!aiodPriceContainer) return;
       const parentContainer = aiodPriceContainer.closest('.card-information');
 
       if(parentContainer){
