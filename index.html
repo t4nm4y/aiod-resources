@@ -419,8 +419,7 @@
 -%}
 
 {%- unless target == null -%}
-  <div
-    product-id="{{ product.id }}"
+  <div product-id="{{ product.id }}"
     product-price="{% if selected_variant != blank %}{{ selected_variant.price | json }}{% else %}{{ product.price | json }}{% endif %}"
     product-compare-at-price="{% if selected_variant != blank %}{{ selected_variant.compare_at_price | json }}{% else %}{{ product.compare_at_price | json }}{% endif %}"
     aiod-product-collections="{{ product.collections | map: 'id' | join: ',' }}"
